@@ -1,0 +1,51 @@
+# Decision Journal Entry — PlusOne
+# Registra ogni decisione significativa per il progetto
+
+date: YYYY-MM-DD
+slug: breve-descrizione
+
+# ─── CONTESTO ──────────────────────────────────────
+context:
+  source: council|conversation|research|manual
+  trigger: design_question|strategic_choice|blocker|council
+  council_invoked: false
+  council_useful: null
+  council_sages: []
+  people: []
+
+# ─── LA DECISIONE ──────────────────────────────────
+summary: |
+  Descrizione breve della situazione e della decisione presa.
+
+options_considered:
+  - option: "Opzione A"
+    pros: []
+    cons: []
+  - option: "Opzione B"
+    pros: []
+    cons: []
+
+choice: "Opzione scelta"
+
+# ─── IL RAGIONAMENTO ──────────────────────────────
+reasoning: |
+  Perché questa scelta e non le altre.
+  Quale tensione del consiglio ha illuminato la decisione.
+
+# ─── DIMENSIONI PLUSONE ───────────────────────────
+impact_on:
+  donatore: ""       # Come impatta l'esperienza del donatore
+  ristoratore: ""    # Come impatta il ristoratore
+  non_profit: ""     # Come impatta l'associazione
+  beneficiario: ""   # Come impatta chi riceve — LA PIÙ IMPORTANTE
+
+dignity_check: null  # Jacqueline test: il beneficiario ha più dignità? (true/false/null)
+
+# ─── TAGS ─────────────────────────────────────────
+tags: []
+
+# ─── POST-HOC ─────────────────────────────────────
+outcome:
+  status: pending|success|partial|wrong
+  notes: ""
+  date_reviewed: null

@@ -1,0 +1,51 @@
+date: 2026-04-06
+slug: business-model-sociale
+
+context:
+  source: council
+  trigger: strategic_choice
+  council_invoked: true
+  council_useful: true
+  council_sages: [DALMASSO, ELON, MAZZUCATO, COHEN, JACQUELINE, CAPRA]
+  people: []
+
+summary: |
+  PlusOne è un business sociale. 4 revenue streams: fee default 5% con opt-down,
+  pay-for-success comunale, sponsor locali, analytics ESG (dati aggregati anonimi).
+  Fase 1 quasi break-even con sola fee. Fase 2 + pay-for-success. Fase 3 multi-città
+  con dati come prodotto B2B. Revenue Anno 3 stimato ~€146k.
+
+options_considered:
+  - option: "A) Autofinanziamento puro (solo fee)"
+    pros: [semplice, indipendente]
+    cons: [margini minimi, non scala]
+  - option: "B) Sovvenzionato poi autosufficiente"
+    pros: [respiro iniziale]
+    cons: [dipendenza da grant, non strutturale]
+  - option: "C) Ibrido permanente (fee + pubblico + sponsor + dati)"
+    pros: [resiliente, scalabile, allineato alla missione]
+    cons: [più complesso, richiede governance]
+
+choice: "C — Ibrido permanente, introdotto per fasi"
+
+reasoning: |
+  Il consiglio converge su: le fee sulle micro-transazioni non bastano mai da sole
+  (Dalmasso). I dati aggregati sono il vero asset scalabile (Elon). Il pay-for-success
+  allinea gli incentivi con il Comune meglio del matching fund (Cohen). La fee va
+  separata dalla donazione per proteggere la narrativa (Jacqueline). La resilienza
+  viene dalla densità delle relazioni, non solo dal revenue mix (Capra).
+
+impact_on:
+  donatore: "Fee default 5% dopo la donazione — 'dai forza al circuito', non 'paga commissione'"
+  ristoratore: "Zero costi, sempre"
+  non_profit: "Nessun impatto — il modello economico è invisibile per lei"
+  beneficiario: "Nessun impatto — non sa che esiste un business plan"
+
+dignity_check: true
+
+tags: [business-model, pricing, fee, pay-for-success, analytics, sponsor]
+
+outcome:
+  status: pending
+  notes: ""
+  date_reviewed: null

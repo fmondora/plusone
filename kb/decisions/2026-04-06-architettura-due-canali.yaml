@@ -1,0 +1,51 @@
+date: 2026-04-06
+slug: architettura-due-canali
+
+context:
+  source: council
+  trigger: design_question
+  council_invoked: true
+  council_useful: true
+  council_sages: [DALMASSO, ELON, MAZZUCATO, COHEN, LUCCHINI, JACQUELINE, CAPRA]
+  people: []
+
+summary: |
+  Architettura PlusOne con due canali: Canale A distribuito (beneficiario riceve
+  su Satispay, paga come chiunque, non profit attesta e accompagna) e Canale B
+  locale (piatto sospeso digitale, ristoratore custode della dignità). Pre-funding
+  elimina il float. Tre strati di visibilità irriducibili.
+
+options_considered:
+  - option: "A) Satispay Solidale — beneficiario paga con wallet esistente"
+    pros: [dignità totale, zero friction beneficiario, ristoratore non sa]
+    cons: [dipendenza da Satispay, riconciliazione tracking]
+  - option: "B) Wallet PlusOne dedicato — carta virtuale PlusOne"
+    pros: [vertical integration, riconciliazione nativa, metriche native]
+    cons: [costo sviluppo, licenze EMD2/PSD2, potenziale stigma carta riconoscibile]
+  - option: "C) Ibrido convenzionato — ristoratore sa, budget pre-caricato"
+    pros: [ristoratore partecipe, nessun float, semplice]
+    cons: [ristoratore può dedurre chi è beneficiario, fondi inutilizzati]
+
+choice: "A con elementi di B (fase 2) e C (badge, dashboard aggregata)"
+
+reasoning: |
+  La dignità del beneficiario è il design problem centrale — su questo tutto il
+  consiglio converge. L'approccio A è l'unico che garantisce anonimato totale al
+  ristorante. Il pre-funding risolve il float. I tre strati di visibilità (pagamento,
+  relazione, misurazione) sono irriducibili (Elon). Il canale locale aggiunge
+  il loop autopoietico del piatto sospeso tradizionale (Capra).
+
+impact_on:
+  donatore: "Tap al ristorante, dashboard con impatto aggregato"
+  ristoratore: "Zero friction, badge, dati aggregati, nessuna info su beneficiari"
+  non_profit: "Trust layer: attesta, accompagna, alloca"
+  beneficiario: "Riceve su Satispay, paga come chiunque. Dignità totale."
+
+dignity_check: true
+
+tags: [architettura, canali, dignità, pre-funding, MVP]
+
+outcome:
+  status: pending
+  notes: ""
+  date_reviewed: null

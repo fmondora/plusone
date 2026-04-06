@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlusOne — Circuito Solidale</title>
+<style>
+:root {
+  --primary: #E8860C;
+  --primary-light: #F5A623;
+  --primary-bg: #FFF3E0;
+  --secondary: #2E5D3A;
+  --secondary-light: #4A8C5C;
+  --bg: #FFFAF5;
+  --text: #2C2C2C;
+  --text-light: #6B6B6B;
+  --border: #E8E0D8;
+  --card: #FFFFFF;
+  --danger: #C0392B;
+  --warning: #F39C12;
+  --success: #27AE60;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #F0EBE3;
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.nav {
+  display: flex;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav button {
+  flex: 1;
+  padding: 12px 4px;
+  border: none;
+  background: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-light);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+.nav button.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+.nav button:hover { color: var(--primary); }
+
+.page { display: none; padding: 20px 16px 100px; }
+.page.active { display: block; }
+
+h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+h2 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+p { line-height: 1.5; }
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: #D07A0A; }
+.btn-secondary { background: var(--secondary); color: #fff; }
+.btn-secondary:hover { background: #1E4D2A; }
+.btn-outline {
+  background: none;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+.btn-ghost {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 10px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge-green { background: #E8F5E9; color: var(--secondary); }
+.badge-orange { background: #FFF3E0; color: var(--primary); }
+.badge-red { background: #FFEBEE; color: var(--danger); }
+
+.restaurant-header {
+  text-align: center;
+  padding: 32px 16px 24px;
+  background: linear-gradient(135deg, var(--primary-bg), #FFF8F0);
+  border-radius: 0 0 24px 24px;
+  margin: -20px -16px 20px;
+}
+.restaurant-logo {
+  width: 72px; height: 72px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 32px;
+  color: #fff;
+  font-weight: 700;
+}
+.restaurant-header p {
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.amount-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.amount-btn {
+  padding: 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+.amount-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+.amount-btn:hover { border-color: var(--primary-light); }
+
+.custom-amount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.custom-amount input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 16px;
+  background: var(--card);
+  outline: none;
+}
+.custom-amount input:focus { border-color: var(--primary); }
+.custom-amount label { font-size: 14px; color: var(--text-light); font-weight: 500; }
+
+.step { display: none; }
+.step.active { display: block; }
+
+.confirm-box {
+  text-align: center;
+  padding: 32px 20px;
+}
+.confirm-amount {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 16px 0 8px;
+}
+.confirm-label {
+  font-size: 15px;
+  color: var(--text-light);
+  margin-bottom: 24px;
+}
+
+.plusone-support {
+  text-align: center;
+}
+.plusone-support .options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+.support-option {
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+.support-option.selected {
+  border-color: var(--secondary);
+  background: #E8F5E9;
+  color: var(--secondary);
+}
+
+.thanks-section {
+  text-align: center;
+  padding-top: 24px;
+}
+.thanks-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+.counter-box {
+  background: var(--primary-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 24px;
+}
+.counter-number {
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+.counter-label {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--card);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.stat-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.stat-number { font-size: 28px; font-weight: 800; }
+.stat-label { font-size: 13px; color: var(--text-light); }
+
+.chart-container {
+  padding: 16px 0;
+}
+.chart-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.chart-month {
+  width: 36px;
+  font-size: 12px;
+  color: var(--text-light);
+  text-align: right;
+  flex-shrink: 0;
+}
+.chart-bar-bg {
+  flex: 1;
+  height: 28px;
+  background: #F0EBE3;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+.chart-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 6px;
+  transition: width 1s ease;
+}
+.chart-bar-val {
+  font-size: 12px;
+  font-weight: 700;
+  width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.split-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 8px 0 12px;
+}
+.split-bar .part-a { background: var(--primary); }
+.split-bar .part-b { background: var(--secondary); }
+.split-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-light);
+}
+.split-legend span::before {
+  content: '';
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.split-legend .leg-a::before { background: var(--primary); }
+.split-legend .leg-b::before { background: var(--secondary); }
+
+.private-counter {
+  text-align: center;
+  background: #E8F5E9;
+  padding: 24px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+.private-counter .number {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--secondary);
+}
+
+.badge-download {
+  text-align: center;
+  padding: 20px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+}
+.badge-preview {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  padding: 16px 28px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.beneficiary-list { list-style: none; }
+.beneficiary-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.beneficiary-item:last-child { border-bottom: none; }
+.b-info { flex: 1; }
+.b-name { font-weight: 700; font-size: 15px; }
+.b-detail { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+.alert-box {
+  background: #FFF8E1;
+  border-left: 4px solid var(--warning);
+  padding: 14px 16px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.alert-box strong { color: var(--warning); }
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+.metric {
+  text-align: center;
+  padding: 14px 8px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.metric .val { font-size: 24px; font-weight: 800; color: var(--primary); }
+.metric .lbl { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+
+.impact-hero {
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary-bg), #FFF8F0);
+  padding: 32px 20px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+}
+.impact-number {
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+.impact-label {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.impact-detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.impact-detail:last-child { border-bottom: none; }
+.impact-icon {
+  width: 36px; height: 36px;
+  background: var(--primary-bg);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.story-box {
+  background: linear-gradient(135deg, var(--secondary), #3A7D4E);
+  color: #fff;
+  padding: 24px;
+  border-radius: var(--radius);
+  margin-top: 16px;
+}
+.story-box h3 { color: #fff; margin-bottom: 8px; }
+.story-box p { color: rgba(255,255,255,0.9); font-size: 14px; }
+.story-stat {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+.story-stat div { text-align: center; }
+.story-stat .s-val { font-size: 24px; font-weight: 800; }
+.story-stat .s-lbl { font-size: 11px; opacity: 0.8; }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.pulse { animation: pulse 2s infinite; }
+
+.page-header {
+  margin-bottom: 20px;
+}
+.page-header p { color: var(--text-light); font-size: 14px; }
+
+@media (max-width: 420px) {
+  .app { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <nav class="nav">
+    <button class="active" onclick="showPage('donatore')">Dona</button>
+    <button onclick="showPage('ristoratore')">Locale</button>
+    <button onclick="showPage('nonprofit')">Non Profit</button>
+    <button onclick="showPage('dashboard')">Il tuo impatto</button>
+  </nav>
+
+  <!-- FLUSSO 1: DONATORE -->
+  <div id="page-donatore" class="page active">
+
+    <div id="don-step1" class="step active">
+      <div class="restaurant-header">
+        <div class="restaurant-logo">M</div>
+        <h1>Ristorante Da Mario</h1>
+        <p>Piatto Sospeso PlusOne</p>
+      </div>
+      <div class="card">
+        <h3>Lascia un piatto sospeso</h3>
+        <p style="color:var(--text-light); font-size:14px; margin-bottom:16px;">
+          Scegli quanto donare. Qualcuno potr&agrave; mangiare grazie a te.
+        </p>
+        <div class="amount-grid">
+          <button class="amount-btn" onclick="selectAmount(5, this)">&euro;5</button>
+          <button class="amount-btn selected" onclick="selectAmount(10, this)">&euro;10</button>
+          <button class="amount-btn" onclick="selectAmount(15, this)">&euro;15</button>
+        </div>
+        <div class="custom-amount">
+          <label>Altro:</label>
+          <input type="number" id="custom-amount" min="5" placeholder="min. &euro;5" oninput="selectCustom(this)">
+        </div>
+        <button class="btn btn-primary" onclick="goToConfirm()">Continua</button>
+      </div>
+    </div>
+
+    <div id="don-step2" class="step">
+      <div class="card confirm-box">
+        <p style="font-size:14px; color:var(--text-light);">Stai lasciando un piatto sospeso di</p>
+        <div class="confirm-amount" id="confirm-amount">&euro;10</div>
+        <p class="confirm-label">presso Ristorante Da Mario &#127869;</p>
+        <button class="btn btn-primary" onclick="goToPlusOne()" style="margin-top:8px;">Dona con Satispay</button>
+        <button class="btn btn-ghost" onclick="goToStep('don-step1')" style="margin-top:4px;">Modifica importo</button>
+      </div>
+    </div>
+
+    <div id="don-step3" class="step">
+      <div class="card plusone-support">
+        <h2>Vuoi dare forza al circuito PlusOne?</h2>
+        <p style="color:var(--text-light); font-size:14px;">
+          PlusOne coordina il circuito solidale, collega donatori, locali e chi ha bisogno. Un piccolo contributo sostiene il progetto.
+        </p>
+        <div class="options">
+          <div class="support-option selected" onclick="selectSupport(this, 0.50)">
+            &euro;0,50 <span style="font-weight:400; color:var(--text-light);">(5%)</span>
+          </div>
+          <div class="support-option" onclick="selectSupport(this, 1)">
+            &euro;1,00
+          </div>
+          <div class="support-option" onclick="selectSupport(this, 0)">
+            Non ora
+          </div>
+        </div>
+        <button class="btn btn-secondary" onclick="goToThanks()" style="margin-top:20px;">Conferma</button>
+      </div>
+    </div>
+
+    <div id="don-step4" class="step">
+      <div class="thanks-section">
+        <div class="thanks-icon">&#127860;</div>
+        <h1>Grazie!</h1>
+        <p style="color:var(--text-light); font-size:15px; margin-top:8px;">
+          Hai lasciato un piatto sospeso.<br>Qualcuno manger&agrave; grazie a te.
+        </p>
+        <div class="counter-box">
+          <div class="counter-number pulse" id="meal-counter">--</div>
+          <div class="counter-label">pasti sospesi in questo locale</div>
+        </div>
+        <button class="btn btn-outline" onclick="showPage('dashboard')" style="margin-top:24px;">Vedi il tuo impatto</button>
+        <button class="btn btn-ghost" onclick="resetDonation()">Nuova donazione</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLUSSO 2: RISTORATORE -->
+  <div id="page-ristoratore" class="page">
+    <div class="page-header" style="margin-top:8px;">
+      <h1>Ristorante Da Mario</h1>
+      <p>Dashboard Locale Solidale</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background:var(--primary-bg); color:var(--primary);">&#127869;</div>
+      <div>
+        <div class="stat-number">47</div>
+        <div class="stat-label">pasti solidali questo mese</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Ultimi 6 mesi</h3>
+      <div class="chart-container" id="chart-container"></div>
+    </div>
+
+    <div class="card">
+      <h3>Ripartizione distribuzione</h3>
+      <div class="split-bar">
+        <div class="part-a" style="width:70%"></div>
+        <div class="part-b" style="width:30%"></div>
+      </div>
+      <div class="split-legend">
+        <span class="leg-a">70% via PlusOne</span>
+        <span class="leg-b">30% locali</span>
+      </div>
+    </div>
+
+    <div class="private-counter">
+      <div>Pasti sospesi disponibili nel locale</div>
+      <div class="number">6</div>
+      <div style="font-size:12px; color:var(--text-light); margin-top:4px;">Contatore visibile solo a te</div>
+    </div>
+
+    <div class="badge-download">
+      <div class="badge-preview">Locale Solidale PlusOne</div>
+      <br>
+      <button class="btn btn-outline" style="width:auto; padding:10px 20px; font-size:14px;" onclick="alert('Badge scaricato!')">
+        Scarica il badge
+      </button>
+    </div>
+  </div>
+
+  <!-- FLUSSO 3: NON PROFIT (Intrecci) -->
+  <div id="page-nonprofit" class="page">
+    <div class="page-header" style="margin-top:8px;">
+      <h1>Intrecci</h1>
+      <p>Pannello gestione beneficiari</p>
+    </div>
+
+    <div class="metrics-grid" style="margin-bottom:16px;">
+      <div class="metric">
+        <div class="val">14</div>
+        <div class="lbl">Beneficiari attivi</div>
+      </div>
+      <div class="metric">
+        <div class="val">89</div>
+        <div class="lbl">Pasti / mese</div>
+      </div>
+      <div class="metric">
+        <div class="val">78%</div>
+        <div class="lbl">Tasso utilizzo</div>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <strong>Attenzione:</strong> Maria R. non utilizza il circuito da 15 giorni. Potrebbe essere utile un contatto di accompagnamento.
+    </div>
+
+    <button class="btn btn-secondary" onclick="alert('Form attestazione nuovo beneficiario')" style="margin-bottom:16px;">
+      + Attesta nuovo beneficiario
+    </button>
+
+    <div class="card" style="padding:12px 16px;">
+      <h3 style="margin-bottom:4px;">Beneficiari</h3>
+      <ul class="beneficiary-list">
+        <li class="beneficiary-item">
+          <div class="b-info">
+            <div class="b-name">Marco B.</div>
+            <div class="b-detail">&euro;85 allocati questo mese &middot; Ultima: 4 apr</div>
+          </div>
+          <span class="badge badge-green">Attivo</span>
+        </li>
+        <li class="beneficiary-item">
+          <div class="b-info">
+            <div class="b-name">Sara L.</div>
+            <div class="b-detail">&euro;60 allocati questo mese &middot; Ultima: 3 apr</div>
+          </div>
+          <span class="badge badge-green">Attivo</span>
+        </li>
+        <li class="beneficiary-item">
+          <div class="b-info">
+            <div class="b-name">Maria R.</div>
+            <div class="b-detail">&euro;45 allocati questo mese &middot; Ultima: 22 mar</div>
+          </div>
+          <span class="badge badge-orange">In pausa</span>
+        </li>
+        <li class="beneficiary-item">
+          <div class="b-info">
+            <div class="b-name">Ahmed K.</div>
+            <div class="b-detail">&euro;70 allocati questo mese &middot; Ultima: 5 apr</div>
+          </div>
+          <span class="badge badge-green">Attivo</span>
+        </li>
+        <li class="beneficiary-item">
+          <div class="b-info">
+            <div class="b-name">Lucia F.</div>
+            <div class="b-detail">&euro;55 allocati questo mese &middot; Ultima: 1 apr</div>
+          </div>
+          <span class="badge badge-green">Attivo</span>
+        </li>
+        <li class="beneficiary-item">
+          <div class="b-info">
+            <div class="b-name">Giovanni P.</div>
+            <div class="b-detail">&euro;40 allocati questo mese &middot; Ultima: 6 apr</div>
+          </div>
+          <span class="badge badge-green">Attivo</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FLUSSO 4: DONATORE DASHBOARD -->
+  <div id="page-dashboard" class="page">
+    <div class="page-header" style="margin-top:8px;">
+      <h1>Il tuo impatto</h1>
+      <p>Grazie per far parte del circuito</p>
+    </div>
+
+    <div class="impact-hero">
+      <div class="impact-number">12</div>
+      <div class="impact-label">pasti sospesi generati da te</div>
+    </div>
+
+    <div class="card">
+      <h3>Dettagli</h3>
+      <div class="impact-detail">
+        <div class="impact-icon">&#128205;</div>
+        <div>Zona Sondrio centro &middot; <strong>3 locali</strong></div>
+      </div>
+      <div class="impact-detail">
+        <div class="impact-icon">&#128197;</div>
+        <div>Attivo da <strong>novembre 2025</strong></div>
+      </div>
+      <div class="impact-detail">
+        <div class="impact-icon">&#9829;</div>
+        <div>Contributo totale: <strong>&euro;115</strong></div>
+      </div>
+    </div>
+
+    <div class="story-box">
+      <h3>Il circuito PlusOne a Sondrio</h3>
+      <p>Questo mese il circuito PlusOne a Sondrio ha servito 340 pasti solidali in 8 locali. Ogni piatto sospeso fa la differenza.</p>
+      <div class="story-stat">
+        <div>
+          <div class="s-val">340</div>
+          <div class="s-lbl">pasti / mese</div>
+        </div>
+        <div>
+          <div class="s-val">8</div>
+          <div class="s-lbl">locali attivi</div>
+        </div>
+        <div>
+          <div class="s-val">52</div>
+          <div class="s-lbl">donatori</div>
+        </div>
+      </div>
+    </div>
+
+    <p style="text-align:center; font-size:12px; color:var(--text-light); margin-top:20px;">
+      PlusOne non raccoglie n&eacute; mostra dati sui beneficiari.<br>La dignit&agrave; di chi riceve &egrave; sempre protetta.
+    </p>
+  </div>
+
+</div>
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.nav button').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('page-' + name).classList.add('active');
+  var idx = { donatore: 0, ristoratore: 1, nonprofit: 2, dashboard: 3 };
+  document.querySelectorAll('.nav button')[idx[name]].classList.add('active');
+  window.scrollTo(0, 0);
+  if (name === 'ristoratore') renderChart();
+}
+
+var selectedAmount = 10;
+var supportAmount = 0.50;
+
+function selectAmount(amount, el) {
+  selectedAmount = amount;
+  document.querySelectorAll('.amount-btn').forEach(function(b) { b.classList.remove('selected'); });
+  el.classList.add('selected');
+  document.getElementById('custom-amount').value = '';
+}
+
+function selectCustom(input) {
+  var val = parseInt(input.value);
+  if (val >= 5) {
+    selectedAmount = val;
+    document.querySelectorAll('.amount-btn').forEach(function(b) { b.classList.remove('selected'); });
+  }
+}
+
+function goToStep(stepId) {
+  document.querySelectorAll('#page-donatore .step').forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById(stepId).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goToConfirm() {
+  document.getElementById('confirm-amount').textContent = '\u20AC' + selectedAmount;
+  goToStep('don-step2');
+}
+
+function goToPlusOne() {
+  goToStep('don-step3');
+}
+
+function selectSupport(el, amount) {
+  supportAmount = amount;
+  document.querySelectorAll('.support-option').forEach(function(o) { o.classList.remove('selected'); });
+  el.classList.add('selected');
+}
+
+function goToThanks() {
+  goToStep('don-step4');
+  animateCounter();
+}
+
+function animateCounter() {
+  var target = 284;
+  var el = document.getElementById('meal-counter');
+  var current = 0;
+  var step = Math.ceil(target / 40);
+  var interval = setInterval(function() {
+    current += step;
+    if (current >= target) {
+      current = target;
+      clearInterval(interval);
+    }
+    el.textContent = current;
+  }, 30);
+}
+
+function resetDonation() {
+  selectedAmount = 10;
+  document.querySelectorAll('.amount-btn').forEach(function(b) { b.classList.remove('selected'); });
+  document.querySelectorAll('.amount-btn')[1].classList.add('selected');
+  document.getElementById('custom-amount').value = '';
+  goToStep('don-step1');
+}
+
+function renderChart() {
+  var data = [
+    { month: 'Nov', value: 28 },
+    { month: 'Dic', value: 35 },
+    { month: 'Gen', value: 31 },
+    { month: 'Feb', value: 42 },
+    { month: 'Mar', value: 51 },
+    { month: 'Apr', value: 47 }
+  ];
+  var max = Math.max.apply(null, data.map(function(d) { return d.value; }));
+  var container = document.getElementById('chart-container');
+  container.textContent = '';
+
+  data.forEach(function(d, i) {
+    var pct = (d.value / max * 100);
+
+    var row = document.createElement('div');
+    row.className = 'chart-bar-row';
+
+    var monthSpan = document.createElement('span');
+    monthSpan.className = 'chart-month';
+    monthSpan.textContent = d.month;
+
+    var barBg = document.createElement('div');
+    barBg.className = 'chart-bar-bg';
+    var barFill = document.createElement('div');
+    barFill.className = 'chart-bar-fill';
+    barFill.style.width = '0%';
+    barBg.appendChild(barFill);
+
+    var valSpan = document.createElement('span');
+    valSpan.className = 'chart-bar-val';
+    valSpan.textContent = d.value;
+
+    row.appendChild(monthSpan);
+    row.appendChild(barBg);
+    row.appendChild(valSpan);
+    container.appendChild(row);
+
+    setTimeout(function() {
+      barFill.style.width = pct + '%';
+    }, 100 + i * 80);
+  });
+}
+</script>
+</body>
+</html>
